@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-23
+
+### Added
+
+- Start with four Vietnamese office examples, a copyable installation request and an optional Windows installer for ten skills.
+- Download a self-contained local Codex marketplace, 14 group plugins and 90 portable skill ZIPs in the Work archive.
+- Search by task offline in English or Vietnamese, filter by group and copy a prompt with the correct skill name.
+- Verify release downloads with SHA-256 checksums. CI checks versions, catalog coverage and extracted packages.
+
+### Changed
+
+- The marketplace root moved to `dist/work/`. See [migration instructions](docs/chatgpt-work.md).
+- Starter launchers can install local skills without detecting a CLI. Updates skip reinstallation when the version or Git commit is unchanged.
+- The starter validator works independently of the docs site. The docs build uses Next.js 16.5.3 and React 19.3.1.
+
 ## [0.11.0] - 2026-10-11
 
 ### Added

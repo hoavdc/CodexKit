@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workRoot = path.join(root, "dist", "work");
 const groups = JSON.parse(await fs.readFile(path.join(root, "tests", "skill-routing-evals.json"), "utf8"));
-const marketplace = JSON.parse(await fs.readFile(path.join(root, ".agents", "plugins", "marketplace.json"), "utf8"));
+const marketplace = JSON.parse(await fs.readFile(path.join(workRoot, ".agents", "plugins", "marketplace.json"), "utf8"));
 const summary = JSON.parse(await fs.readFile(path.join(workRoot, "build-report.json"), "utf8"));
 
 function assert(condition, message) {
@@ -51,8 +51,10 @@ for (const group of groups.groups) {
   }
   const plugin = marketplace.plugins.find((item) => item.source.path.endsWith(`/${group.slug}`));
   assert(plugin, `Marketplace is missing ${group.slug}.`);
-  const pluginDir = path.join(root, "dist", "work", "plugins", group.slug);
+  assert(plugin.source.path === "./plugins/" + group.slug, "Invalid marketplace path for " + group.slug);
+  const pluginDir = path.resolve(workRoot, plugin.source.path);
   const manifest = JSON.parse(await fs.readFile(path.join(pluginDir, "plugin.json"), "utf8"));
+  assert(manifest.version === summary.sourceVersion, "Plugin version mismatch.");
   assert(manifest.name === plugin.name, `Plugin name mismatch for ${group.slug}.`);
   assert((await fs.stat(path.join(pluginDir, "skills"))).isDirectory(), `Plugin ${group.slug} has no skills directory.`);
   const zipPath = path.join(workRoot, "plugin-zips", `${manifest.name}.zip`);
@@ -61,8 +63,16 @@ for (const group of groups.groups) {
   assert(names.some((name) => name.startsWith("skills/") && name.endsWith("/SKILL.md")), `Plugin ZIP has no skill for ${group.slug}.`);
 }
 
-for (const skillId of summary.plugins.flatMap((entry) => entry.skillIds)) {
+const html = await fs.readFile(path.join(workRoot, "index.html"), "utf8");
+const catalog = JSON.parse(html.match(/const catalog = (.*);/)[1]);
+const ids = summary.plugins.flatMap(entry => entry.skillIds);
+assert(catalog.length === ids.length && ids.length === summary.skillCount, "Finder coverage mismatch.");
+for (const skillId of ids) {
   const pluginGroup = groupForSkill(summary.plugins, skillId);
+  const item = catalog.find(entry => entry.id === skillId);
+  assert(item?.vi && item.en && item.plugin === "codexkit-" + pluginGroup, "Incorrect finder entry for " + skillId);
+  const metadata = await fs.readFile(path.join(root, "skills", skillId, "agents", "openai.yaml"), "utf8");
+  assert(item.explicit === /allow_implicit_invocation:\s*false/.test(metadata), "Policy mismatch for " + skillId);
   const exportedSkill = await fs.readFile(path.join(root, "dist", "work", "plugins", pluginGroup, "skills", skillId, "SKILL.md"), "utf8");
   const frontmatter = exportedSkill.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   assert(Boolean(frontmatter), "Exported skill frontmatter is malformed for " + skillId + ".");
@@ -71,8 +81,20 @@ for (const skillId of summary.plugins.flatMap((entry) => entry.skillIds)) {
   assert(frontmatter[1].includes("metadata:\n  version:") && frontmatter[1].includes("  category:"), "Standard metadata block missing for " + skillId + ".");
   const zipPath = path.join(workRoot, "skill-zips", `${skillId}.zip`);
   const names = zipEntryNames(await fs.readFile(zipPath));
+  assert(names.includes(`${skillId}/agents/openai.yaml`), "Missing skill metadata for " + skillId);
   assert(names.includes(`${skillId}/SKILL.md`), `Missing single-skill ZIP for ${skillId}.`);
 }
 
 assert(groups.purpose.includes("model behavior is not"), "Routing evaluation must disclose that it does not measure model behavior.");
 console.log(`Work plugin tests passed: ${marketplace.plugins.length} plugin groups, ${summary.skillCount} skills, and ${groups.groups.length} routing fixtures.`);
+
+const office = path.join(root, "dist", "CodexKit-Van-Phong");
+const officePage = await fs.readFile(path.join(office, "BAT-DAU.html"), "utf8");
+const examples = JSON.parse(officePage.match(/const tasks = (.*);/)[1]);
+assert(examples.length === 4, "Missing office examples.");
+for (const task of examples) {
+  assert(task.note && task.result && task.request, "Incomplete example for " + task.skill);
+  await fs.access(path.join(office, "skills", task.skill, "SKILL.md"));
+}
+await fs.access(path.join(office, "CAI-CHO-CODEX.cmd"));
+console.log("Office examples and installer verified.");

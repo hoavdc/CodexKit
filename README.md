@@ -1,12 +1,68 @@
-# CodexKit
+# CodexKit · Trợ lý văn phòng
 
-Open-source operating kit for people using OpenAI Codex and ChatGPT to think, write, analyze, decide, automate routine work, and ship better output with more consistency.
+**Họp xong, ai làm gì, bao giờ xong?** Dán vài dòng ghi chú vào ChatGPT hoặc Codex. CodexKit có sẵn mẫu để bạn lập bảng phân công, soạn email và viết báo cáo tuần.
 
-CodexKit is a fresh project rebuilt around the surfaces that matter in Codex today: local Skills, high-signal playbooks, automation recipes, operational templates, department starter workspaces, repo guardrails, and MCP onboarding guidance. The pack covers 90 skills across 15 work domains: engineering workflows, high-reasoning work, and low-reasoning office automation across project management, finance, legal, HR, operations, supply chain, strategy, analytics, marketing, data, customer success, sales, IT & admin, training & development, founder workflows, and cross-functional work. It follows the official Codex Skills layout with `SKILL.md`, optional `agents/openai.yaml`, and standard `.agents/skills` discovery paths.
+> “Lan gửi báo giá trước thứ Sáu. Minh gọi khách thứ Hai. Chưa chốt ngày giao hàng.”
+
+| Việc cần làm | Người phụ trách | Thời hạn |
+|---|---|---|
+| Gửi báo giá | Lan | Trước thứ Sáu |
+| Gọi khách | Minh | Thứ Hai |
+
+**Còn phải chốt** · Ngày giao hàng.
+
+## [Tải bộ Văn phòng miễn phí](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/CodexKit-Van-Phong.zip)
+
+1. **Giải nén** tệp vừa tải. Trên Windows, nhấp chuột phải và chọn **Extract All / Giải nén tất cả**. Trên Mac, bấm đúp tệp ZIP.
+2. **Mở `BAT-DAU.html`**. Chọn một việc rồi bấm **Sao chép mẫu**.
+3. **Dán vào ChatGPT, Claude hoặc Codex**. Thử với ví dụ có sẵn hoặc thay bằng ghi chú của bạn.
+
+Đã có Codex trên Windows? Bấm đúp **`CAI-CHO-CODEX.cmd`** trong thư mục vừa giải nén để thêm 10 kỹ năng văn phòng. Mở cuộc trò chuyện mới, gõ `$` rồi tìm `meeting-summary`. Nếu máy công ty chặn cài đặt, bạn vẫn dùng được các mẫu ở bước 2.
+
+## Muốn nhờ AI cài hộ?
+
+Bấm biểu tượng **Sao chép** ở góc phải khung dưới rồi dán vào trợ lý bạn đang dùng. Chọn cách này **hoặc** cài bằng tệp ở trên. Trợ lý cần quyền làm việc với tệp trên máy bạn để cài. Nếu chỉ có cửa sổ trò chuyện, trợ lý sẽ hướng dẫn tải về.
+
+```text
+Cài giúp tôi bộ Văn phòng CodexKit từ bản chính thức này
+https://github.com/hoavdc/CodexKit/releases/tag/v0.12.0
+
+Nếu bạn không thể cài trực tiếp trên máy tôi, hãy nói rõ và gửi tôi link sau.
+https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/CodexKit-Van-Phong.zip
+Chỉ tôi cách giải nén và mở BAT-DAU.html. Không cần hướng dẫn dòng lệnh.
+
+Nếu có quyền thao tác trên máy tôi, hãy tải ZIP trên và SHA256SUMS.txt cùng bản.
+Chỉ tiếp tục khi mã SHA-256 khớp. Giải nén vào thư mục tạm, không chạy tệp lệnh.
+Chép 10 thư mục trong skills vào nơi lưu kỹ năng cá nhân của trợ lý đang dùng.
+Codex dùng ~/.agents/skills, Claude Code dùng ~/.claude/skills.
+Với trợ lý khác, chỉ cài nếu có hướng dẫn chính thức hỗ trợ kỹ năng SKILL.md.
+Bỏ qua thư mục đã có, không dùng quyền quản trị. Kiểm tra từng SKILL.md.
+Báo số đã thêm, đã có, còn thiếu và chỉ tôi cách thử tóm tắt họp bằng tiếng Việt.
+```
+
+## Thử ngay, không cần tải
+
+```text
+Từ ghi chú họp sau, lập bảng gồm việc cần làm, người phụ trách và thời hạn.
+Ghi “chưa rõ” nếu thiếu thông tin. Tách riêng những việc chưa chốt.
+
+Lan gửi báo giá trước thứ Sáu. Minh gọi khách thứ Hai. Chưa chốt ngày giao hàng.
+```
+
+Bỏ dữ liệu nhạy cảm trước khi dán. Kiểm tra tên, số tiền và ngày hẹn trước khi gửi cho người khác.
+
+[Hướng dẫn nhanh](HUONG-DAN-NHANH.md) · [Tìm 90 kỹ năng](skill-finder.md) · [English guide](docs/chatgpt-work.md) · [Tất cả bản tải về](https://github.com/hoavdc/CodexKit/releases/latest)
+
+## English quick start
+
+[Download the English and Vietnamese skill finder](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/codexkit-work-v0.12.0.zip). Extract the archive, open `codexkit-work/index.html` and search for a task. Choose a single skill or [install a group in Codex](docs/chatgpt-work.md). The separate [Vietnamese office pack](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/CodexKit-Van-Phong.zip) includes four examples for any chat app and a Windows installer for ten Codex skills.
+
+<details>
+<summary>Full kit, developer setup and contribution guide</summary>
 
 ## What is included
 
-- `skills/`: 90 installable Codex Skills across 15 work domains — engineering, high-reasoning business work, and low-reasoning office automation.
+- `skills/`: 90 installable Codex Skills across 14 plugin groups — engineering, high-reasoning business work, and low-reasoning office automation.
 - `playbooks/`: copy-ready prompts for clarify, execute, review, decision, delegation, and release work.
 - `automations/`: 14 recurring task recipes for engineering plus weekly business, close, hiring, legal intake, operations, marketing, standups, meeting follow-ups, and OKR routines.
 - `mcp/`: practical guidance for choosing and rolling out MCP servers without overloading the team.
@@ -26,19 +82,18 @@ CodexKit is a fresh project rebuilt around the surfaces that matter in Codex tod
 
 ## Quick start
 
-### Fastest path for non-coders
+### Install the full kit
 
 If you do not want to use Git commands or remember terminal steps, use the GitHub release package:
 
 1. Open the Releases page for this repository.
-2. Download `codexkit-starter-pack-v0.11.0.zip`.
+2. Download `codexkit-starter-pack-v0.12.0.zip`.
 3. Unzip it anywhere on your computer.
 4. On Windows, double-click `START-HERE-WINDOWS.cmd`.
-   - If Codex is not installed, the script will show installation instructions.
 5. Restart Codex.
 6. In Codex, type `/skills` to confirm all 90 skills appear.
 7. Open `skill-finder.md` to browse skills by situation.
-7. Optional: double-click `CREATE-WORKSPACE-WINDOWS.cmd` to create a starter workspace.
+8. Optional: double-click `CREATE-WORKSPACE-WINDOWS.cmd` to create a starter workspace.
 
 For macOS or Linux, download the same release package, unzip it, then run:
 
@@ -88,7 +143,7 @@ CODEXKIT_DESTINATION=./.agents/skills bash ./scripts/install-skills.sh
 
 Codex scans `.agents/skills` from the current working directory up to the repository root, then also checks `$HOME/.agents/skills`. If an update does not appear immediately, restart Codex.
 
-Codex can use skills through explicit invocation or implicit description matching. In CLI and IDE workflows, use `/skills` or type `$` to mention a skill directly. CodexKit keeps `codexkit-cloud-delegation` and `codexkit-automation-designer` explicit-only to avoid accidental activation on sensitive workflows.
+Codex can use skills through explicit invocation or implicit description matching. In CLI and IDE workflows, use `/skills` or type `$` to mention a skill directly. CodexKit keeps `codexkit-cloud-delegation`, `codexkit-automation-designer`, `codexkit-contract-risk-review` and `codexkit-compliance-gap-review` explicit-only to avoid accidental activation on sensitive workflows.
 
 If the install completed but the skills do not appear:
 
@@ -144,7 +199,7 @@ For macOS / Linux, run:
 bash ./UPDATE.sh
 ```
 
-The update script auto-detects your install method:
+Only use the updater for the full starter pack. Back up customized files first. An unchanged version or Git commit skips reinstallation. For new releases with updated scripts, extract a fresh pack.
 - **Git clone**: Runs `git pull` + re-installs all skills with `--force`.
 - **Zip download**: Fetches the latest release from GitHub, syncs local skills/templates/workspaces/playbooks/automations/MCP guides, and overwrites installed skills.
 
@@ -275,26 +330,29 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide.
 - Replace placeholder maintainer details where needed.
 - Add screenshots or a short demo GIF to the docs site.
 - Commit and push the release candidate branch or `main`.
-- Tag `v0.11.0` after validating the pack, Work exports, and docs build.
+- Tag `v0.12.0` after validating the pack, Work exports, and docs build.
 - Push the tag to trigger the GitHub release workflow.
 
 ## Release process
 
-1. Update `package.json`, `web/package.json`, `CHANGELOG.md`, and `RELEASE-v0.11.0.md`.
+1. Update `package.json`, `web/package.json`, `web/package-lock.json`, `CHANGELOG.md`, and `RELEASE-v0.12.0.md`.
 2. Run `npm run check` (including `npm run work:test`).
 3. Merge the validated release candidate into `main`.
-4. Create the tag from the release commit: `git tag v0.11.0`
-5. Push the tag: `git push origin v0.11.0`
+4. Create the tag from the release commit: `git tag v0.12.0`
+5. Push the tag: `git push origin v0.12.0`
 6. GitHub Actions validates the release and publishes:
-   `codexkit-source-v0.11.0.zip`
-   `codexkit-starter-pack-v0.11.0.zip`
+   `codexkit-source-v0.12.0.zip`
+   `codexkit-starter-pack-v0.12.0.zip`
+   `codexkit-work-v0.12.0.zip`, `CodexKit-Van-Phong.zip` and `SHA256SUMS.txt`
 
 ## Related files
 
 - [CONTRIBUTING.md](./CONTRIBUTING.md)
 - [SECURITY.md](./SECURITY.md)
 - [NOTICE.md](./NOTICE.md)
-- [RELEASE-v0.11.0.md](./RELEASE-v0.11.0.md)
+- [RELEASE-v0.12.0.md](./RELEASE-v0.12.0.md)
 - [templates/project-brief.md](./templates/project-brief.md)
 - [templates/release-checklist.md](./templates/release-checklist.md)
 - [workspaces/README.md](./workspaces/README.md)
+
+</details>

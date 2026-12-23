@@ -26,56 +26,7 @@ echo.
 echo ================================================
 echo.
 
-REM ---- Check if Codex CLI is installed ----
-set "CODEX_FOUND=0"
-
-REM Method 1: where codex (works if codex is in system PATH)
-where codex >nul 2>&1
-if not errorlevel 1 set "CODEX_FOUND=1"
-
-REM Method 2: Check common npm global install paths
-if "%CODEX_FOUND%"=="0" (
-    if exist "%APPDATA%\npm\codex.cmd" set "CODEX_FOUND=1"
-)
-if "%CODEX_FOUND%"=="0" (
-    if exist "%LOCALAPPDATA%\npm\codex.cmd" set "CODEX_FOUND=1"
-)
-
-REM Method 3: Try npx resolution
-if "%CODEX_FOUND%"=="0" (
-    npx --no-install codex --version >nul 2>&1
-    if not errorlevel 1 set "CODEX_FOUND=1"
-)
-
-REM Method 4: Check if node_modules/.bin has it (fnm/nvm setups)
-if "%CODEX_FOUND%"=="0" (
-    for /f "delims=" %%p in ('npm root -g 2^>nul') do (
-        if exist "%%p\..\codex.cmd" set "CODEX_FOUND=1"
-    )
-)
-
-if "%CODEX_FOUND%"=="0" (
-    echo  [!] Codex CLI was not detected on this system.
-    echo.
-    echo  CodexKit requires OpenAI Codex to work.
-    echo  Install it first, then re-run this installer.
-    echo.
-    echo  Step 1: Install Node.js 20+ from https://nodejs.org
-    echo  Step 2: Run this command in PowerShell or Terminal:
-    echo.
-    echo      npm install -g @openai/codex
-    echo.
-    echo  Step 3: Verify with:   codex --version
-    echo  Step 4: Re-run this START-HERE file.
-    echo.
-    echo  Docs: https://github.com/openai/codex
-    echo.
-    pause
-    exit /b 1
-)
-
-echo  [OK] Codex detected. Proceeding with skill installation...
-echo.
+echo  Open a Codex client with local skill support after installation.
 
 REM ---- Show where skills will go ----
 echo  This will install CodexKit skills into:

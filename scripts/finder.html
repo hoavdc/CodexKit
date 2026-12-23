@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodexKit · Skill finder</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f4ed;color:#16322e;font:16px/1.5 system-ui,sans-serif;max-width:1120px;padding:24px;margin:auto}
+header,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c7cec6;padding-bottom:16px}
+h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.045em;margin:32px 0 8px;line-height:1.14}
+p{margin:8px 0 16px;color:#485b57}
+button,input,select{border:1px solid #9baea5;border-radius:10px;background:white;color:inherit;font:inherit;padding:10px 14px;max-width:100%}
+input{flex:1 1 320px;min-width:0}
+button{background:#006657;color:white;cursor:pointer;border-color:#006657}
+a{color:#006657;text-underline-offset:4px}
+button:hover{background:#16423a}
+:focus-visible{outline:3px solid #b64d09;outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+article{background:#fff;border:1px solid #d9ded7;border-radius:18px;padding:22px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+small{font-size:14px;color:#006657;font-weight:600}
+h2{font-size:21px;line-height:1.35;margin:8px 0}
+code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace;display:block;background:#f1f5f3;padding:12px;border-radius:8px;margin-bottom:15px;user-select:all}
+footer{font-size:14px;margin-top:auto}
+details{margin:18px 0 28px;max-width:800px}
+summary{cursor:pointer;font-weight:600}
+</style>
+<header><strong>CodexKit · v__VERSION__</strong><button id="language" lang="vi">Tiếng Việt</button></header>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+<details><summary id="how"></summary><p id="instructions"></p>
+<code>codex plugin marketplace add ./codexkit-work
+codex plugin list --marketplace codexkit-work --available --json
+codex plugin add codexkit-daily-office@codexkit-work</code>
+<p id="note"></p></details>
+<div class="bar">
+<input id="query" type="search" autocomplete="off">
+<select id="domain"></select><button id="reset"></button>
+</div>
+<p role="status" id="count"></p>
+<main></main>
+<template>
+<article>
+<small></small><h2></h2><p></p>
+<code tabindex="0"></code>
+<footer><button></button><a download></a><a download></a></footer>
+</article>
+</template>
+<script>
+const catalog = __CATALOG__;
+const byId = id => document.getElementById(id);
+const search = byId('query'), domain = byId('domain');
+let vi = navigator.language.startsWith('vi');
+const t = (en,vn) => vi ? vn : en;
+const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').replace(/[-‑]/g,' ');
+function render(){
+  const terms = normalize(search.value).trim().split(/\s+/);
+  const results = catalog.filter(item => (!domain.value || item.plugin === domain.value)
+    && terms.every(term => normalize(Object.values(item).join(' ')).includes(term)));
+  byId('count').textContent = results.length
+    ? results.length + ' / ' + catalog.length + t(' skills',' kỹ năng')
+    : t('No results. Try a shorter phrase or clear filters.','Không có kết quả. Thử từ khóa ngắn hơn hoặc xóa bộ lọc.');
+  const main = document.querySelector('main');
+  main.replaceChildren();
+  for (const item of results) {
+    const card = document.querySelector('template').content.cloneNode(true);
+    const find = selector => card.querySelector(selector);
+    find('small').textContent = item.group + (item.explicit ? t(' · Select explicitly',' · Cần gọi đích danh') : '');
+    find('h2').textContent = t(item.en,item.vi);
+    find('p').textContent = t(item.vi,item.en);
+    const code = find('code'), button = find('button');
+    code.textContent = '$' + item.id + ' ' + t(item.en,item.vi)
+      + t('. Use the supplied context and flag missing information. Input: [paste here]',
+          '. Dựa vào dữ liệu được cung cấp và nêu rõ thông tin còn thiếu. Đầu vào: [dán tại đây]');
+    button.textContent = t('Copy prompt','Sao chép lệnh');
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = t('Copied','Đã chép');
+      } catch {
+        code.focus();
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        button.textContent = t('Use Ctrl/Cmd+C','Nhấn Ctrl/Cmd+C');
+      }
+    };
+    const [skill, plugin] = card.querySelectorAll('a');
+    skill.href = 'skill-zips/' + item.id + '.zip';
+    skill.textContent = t('Skill ZIP','ZIP kỹ năng');
+    plugin.href = 'plugin-zips/' + item.plugin + '.zip';
+    plugin.textContent = t('Group ZIP','ZIP cả nhóm');
+    plugin.title = item.plugin;
+    main.append(card);
+  }
+}
+function translate(){
+  document.documentElement.lang = t('en','vi');
+  byId('language').textContent = t('Tiếng Việt','English');
+  byId('language').lang = t('vi','en');
+  byId('heading').textContent = t('What do you need to do?', 'Bạn cần làm gì?');
+  byId('intro').textContent = t('Search offline in English or Vietnamese. Install the skill, copy a prompt and replace the bracketed text.', 'Tìm ngoại tuyến bằng tiếng Việt có dấu, không dấu hoặc tiếng Anh. Cài kỹ năng, chép lệnh và thay phần trong ngoặc vuông.');
+  byId('how').textContent = t('Install one skill or a group','Cách cài một kỹ năng hoặc cả nhóm');
+  byId('instructions').textContent = t('Extract a skill ZIP under ~/.agents/skills/ or upload it in ChatGPT if available. For a group, run these commands from the parent of codexkit-work. Replace codexkit-daily-office with the plugin name from the list.', 'Giải nén ZIP kỹ năng vào ~/.agents/skills/ hoặc tải ZIP lên ChatGPT nếu có tùy chọn này. Để cài theo nhóm, chạy các lệnh sau từ thư mục chứa codexkit-work. Thay codexkit-daily-office bằng tên plugin trong danh sách.');
+  byId('note').textContent = t('Keep the extracted folder in place. Use one install method per skill. If plugin add is unavailable, select the group in the desktop Plugins directory.', 'Giữ nguyên thư mục đã giải nén. Mỗi kỹ năng chỉ nên cài theo một cách. Nếu thiếu lệnh plugin add, chọn nhóm trong mục Plugins của ứng dụng máy tính.');
+  search.placeholder = t('Try meeting notes, SQL, budget…','Thử họp, SQL, ngân sách…');
+  search.setAttribute('aria-label',t('Search skills','Tìm kỹ năng'));
+  domain.options[0].textContent = t('All groups','Tất cả nhóm');
+  domain.setAttribute('aria-label',domain.options[0].textContent);
+  byId('reset').textContent = t('Clear','Xóa bộ lọc');
+  render();
+}
+domain.add(new Option('',''));
+for (const [id,name] of new Map(catalog.map(i=>[i.plugin,i.group]))) domain.add(new Option(name,id));
+byId('language').onclick = () => { vi = !vi; translate(); };
+byId('reset').onclick = () => { search.value = domain.value = ''; render(); search.focus(); };
+search.oninput = domain.onchange = render;
+translate();
+</script>
+</html>

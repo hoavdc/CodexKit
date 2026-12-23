@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodexKit · Trợ lý văn phòng</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:24px;max-width:1040px;background:#faf7ef;color:#123b36;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #d3ddd6;padding-bottom:16px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.15;letter-spacing:-.04em;margin:34px 0 12px}
+h2{font-size:24px;letter-spacing:-.02em}
+p{margin:8px 0 20px}
+button,a{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:9px 16px;color:inherit}
+button{border:1px solid #bbcfc9;background:white}
+button[aria-pressed=true],#copy{background:#006557;color:white;border-color:#006557}
+button:hover{box-shadow:0 0 0 2px #43a596}
+:focus-visible{outline:3px solid #c45315;outline-offset:3px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+article,details{background:white;border:1px solid #d7dedb;border-radius:20px;padding:20px}
+article+article{background:#e2f1e9}
+small{font-size:15px;font-weight:600;color:#16645c}
+article p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font:inherit}
+footer,details{margin-top:18px}
+summary{cursor:pointer;font-weight:600}
+pre{user-select:all}
+#status{color:#006557;font-weight:600}
+</style>
+<header><strong>CodexKit · Văn phòng</strong><a href="#cai">Cài cho Codex</a></header>
+<h1>Từ vài dòng ghi chú đến bản nháp dùng được ngay</h1>
+<p>Chọn một việc, sao chép mẫu rồi dán vào ChatGPT hoặc Codex. Bạn có thể thử ngay với ví dụ có sẵn.</p>
+<nav aria-label="Chọn công việc"></nav>
+<h2></h2>
+<section>
+<article><small>Ghi chú ban đầu</small><p id="note"></p></article>
+<article><small>Kết quả minh họa</small><p id="result"></p></article>
+</section>
+<footer><button id="copy">Sao chép mẫu</button><a href="https://chatgpt.com/" target="_blank" rel="noreferrer">Mở ChatGPT ↗</a></footer>
+<p role="status" id="status"></p>
+<details id="text"><summary>Xem nội dung sẽ sao chép</summary><pre tabindex="0"></pre></details>
+<details id="cai"><summary>Cài 10 kỹ năng văn phòng vào Codex trên Windows</summary>
+<p>Nếu chỉ dùng ChatGPT, bạn có thể bỏ qua bước này. Nếu đã có Codex trên máy tính, mở thư mục vừa giải nén, bấm đúp <b>CAI-CHO-CODEX.cmd</b> rồi mở cuộc trò chuyện mới trong Codex.</p>
+<p>Gõ <b>$</b> rồi tìm tên bên dưới. Chọn kỹ năng và dán ghi chú của bạn.</p>
+<strong id="skill"></strong>
+<p>Nếu công ty chặn cài đặt hoặc bạn dùng máy Mac, hãy dùng nút Sao chép mẫu như trên.</p></details>
+<p>Trang này chỉ hiển thị mẫu có sẵn. Khi dán vào cuộc trò chuyện, hãy bỏ thông tin nhạy cảm và kiểm tra lại tên, ngày, số liệu trước khi gửi.</p>
+<script>
+const tasks = __TASKS__;
+const get = selector => document.querySelector(selector);
+function choose(task){
+  get('h2').textContent = task.title;
+  get('#note').textContent = task.note;
+  get('#result').textContent = task.result;
+  get('#skill').textContent = task.skill;
+  get('pre').textContent = task.request + '\n\nGhi chú của tôi\n' + task.note;
+  get('#status').textContent = '';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===task.tab)));
+}
+for (const task of tasks) {
+  const button = document.createElement('button');
+  button.textContent = task.tab;
+  button.onclick = () => choose(task);
+  get('nav').append(button);
+}
+choose(tasks[0]);
+get('header a').onclick = () => { get('#cai').open = true; };
+get('#copy').onclick = async () => {
+  const text = get('pre');
+  try {
+    await navigator.clipboard.writeText(text.textContent);
+    get('#status').textContent = 'Đã chép. Dán vào cuộc trò chuyện rồi thay ghi chú mẫu bằng nội dung của bạn.';
+  } catch {
+    get('#text').open = true;
+    text.focus();
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    get('#status').textContent = 'Đã chọn sẵn nội dung. Nhấn Ctrl+C (trên Mac dùng ⌘C) rồi dán vào cuộc trò chuyện.';
+  }
+};
+</script>
+</html>

@@ -11,7 +11,7 @@ export default function InstallationPage() {
 
       <div className="mb-10 panel p-8 sm:p-10">
         <div className="eyebrow mb-5">Installation</div>
-        <h1 className="section-title">Install CodexKit locally, then publish the docs when the pack matches your workflow.</h1>
+        <h1 className="section-title">Install one skill, a group or the full kit.</h1>
         <p className="mt-4 text-base leading-8 text-muted-foreground">
           CodexKit follows the official Codex Skills layout: each skill ships with <code>SKILL.md</code>, optional <code>agents/openai.yaml</code>, and standard <code>.agents/skills</code> discovery paths. The pack now covers engineering, high-reasoning work, low-reasoning office automation, department templates, and starter workspaces across project, finance, legal, operations, HR, strategy, analytics, marketing, sales, support, founder, and CX workflows.
         </p>
@@ -45,9 +45,24 @@ export default function InstallationPage() {
               OpenAI Codex Skills documentation
             </a>
           </span>
-          <span>Requires Node <code>20.9+</code> and npm <code>10+</code></span>
+          <span>Building from source requires Node <code>20.9+</code> and npm <code>10+</code></span>
         </div>
       </div>
+
+      <section className="mb-12 panel p-8">
+        <h2 className="text-2xl font-semibold tracking-tight">Find a skill offline</h2>
+        <p className="mt-4 leading-7">
+          <a className="underline" href="https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/codexkit-work-v0.12.0.zip">Download CodexKit Work</a>, extract it and open <code>codexkit-work/index.html</code>.
+          Search in English or Vietnamese, choose a skill ZIP and extract it under <code>~/.agents/skills/</code>.
+          To install a group instead, run these commands from the folder containing <code>codexkit-work</code> on a CLI with plugin support.
+        </p>
+        <pre className="mt-5 overflow-x-auto rounded-3xl bg-[#161617] p-5 text-sm leading-7 text-[#f8f3ea]">
+          <code>{`codex plugin marketplace add ./codexkit-work
+codex plugin list --marketplace codexkit-work --available --json
+codex plugin add codexkit-daily-office@codexkit-work`}</code>
+        </pre>
+        <p className="mt-4 text-sm text-muted-foreground">Keep that folder in place. Use one installation method per skill.</p>
+      </section>
 
       <section className="mb-12 panel p-8">
         <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Clone from GitHub</h2>
@@ -56,14 +71,14 @@ export default function InstallationPage() {
 cd CodexKit`}</code>
         </pre>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
-          This is the recommended way to get CodexKit. After cloning, follow the quick install steps below.
+          Clone the repository if you plan to edit skills or build the website.
         </p>
       </section>
 
       <section className="mb-12 panel p-8">
-        <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Fastest path for non-coders</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Install all 90 skills</h2>
         <ol className="mt-5 space-y-4 text-sm leading-7 text-muted-foreground">
-          <li>1. Open the <a href="https://github.com/hoavdc/CodexKit/releases" target="_blank" rel="noreferrer" className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 dark:text-zinc-50 dark:decoration-zinc-700">GitHub Releases page</a> and download <code>codexkit-starter-pack-v0.10.0.zip</code>.</li>
+          <li>1. Open the <a href="https://github.com/hoavdc/CodexKit/releases" target="_blank" rel="noreferrer" className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 dark:text-zinc-50 dark:decoration-zinc-700">GitHub Releases page</a> and download <code>codexkit-starter-pack-v0.12.0.zip</code>.</li>
           <li>2. Unzip the package anywhere on your machine.</li>
           <li>3. On Windows, double-click <code>START-HERE-WINDOWS.cmd</code>. On macOS or Linux, run <code>bash ./START-HERE.sh</code>.</li>
           <li>4. Restart Codex and type <code>/skills</code> to confirm all 90 skills appear.</li>
@@ -71,7 +86,7 @@ cd CodexKit`}</code>
           <li>6. Optional: create a starter workspace with <code>CREATE-WORKSPACE-WINDOWS.cmd</code> or <code>bash ./CREATE-WORKSPACE.sh</code>.</li>
         </ol>
         <p className="mt-5 text-sm leading-7 text-muted-foreground">
-          <strong>Prerequisite:</strong> Codex CLI must be installed. If not, run <code>npm install -g @openai/codex</code> first. The START-HERE scripts will detect and notify you if Codex is missing.
+          The launchers copy skills locally. Open a client with local skill support to use them. Back up customized skills before updating.
         </p>
       </section>
 
@@ -123,7 +138,7 @@ npm run work:test`}</code>
       <section className="mb-12 panel p-8">
         <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Updating CodexKit</h2>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
-          CodexKit ships with update scripts that auto-detect your install method and refresh the local pack without a manual reinstall.
+          Use the updater for full installations only. It skips unchanged versions. Back up customizations before upgrading. For updated scripts, download and extract a fresh kit.
         </p>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
           <div className="rounded-3xl border border-border/80 bg-[#161617] p-5">
@@ -146,7 +161,7 @@ npm run work:test`}</code>
         <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Release packaging</h2>
         <ul className="mt-5 space-y-3 text-sm leading-7 text-muted-foreground">
           <li>GitHub tags matching <code>v*</code> trigger the release workflow.</li>
-          <li>Each release publishes both a full source archive and a starter pack archive meant for end users.</li>
+          <li>Each release includes the source, starter pack, Work archive and SHA-256 checksums.</li>
           <li>The starter pack now includes skills, templates, workspaces, playbooks, automations, MCP guides, scripts, and quick-start launcher files.</li>
         </ul>
       </section>

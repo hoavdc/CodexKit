@@ -125,6 +125,7 @@ if (Test-Path $gitDir) {
     Pop-Location
 
     Write-Host ""
+    if ($before -eq $after) { return }
     Write-Host "Re-installing skills..." -ForegroundColor Cyan
     & "$RootDir\scripts\install-skills.ps1" -Destination $Destination -Force
 } else {
@@ -146,8 +147,6 @@ if (Test-Path $gitDir) {
     if ($CurrentVersion -eq $LatestVersion) {
         Write-Host "You are already on the latest version!" -ForegroundColor Green
         Write-Host ""
-        Write-Host "Re-installing skills anyway..."
-        & "$RootDir\scripts\install-skills.ps1" -Destination $Destination -Force
         exit 0
     }
 

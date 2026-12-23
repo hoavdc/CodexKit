@@ -120,6 +120,7 @@ if [ -d "$ROOT_DIR/.git" ]; then
   fi
 
   echo ""
+  if [ "$BEFORE" = "$AFTER" ]; then exit 0; fi
   echo "Re-installing skills..."
   CODEXKIT_FORCE=1 CODEXKIT_DESTINATION="$SKILLS_DEST" bash "$ROOT_DIR/scripts/install-skills.sh" --source "$ROOT_DIR/skills"
 else
@@ -145,8 +146,6 @@ else
   if [ "$CURRENT_VERSION" = "$LATEST_VERSION" ]; then
     echo "You are already on the latest version."
     echo ""
-    echo "Re-installing skills anyway..."
-    CODEXKIT_FORCE=1 CODEXKIT_DESTINATION="$SKILLS_DEST" bash "$ROOT_DIR/scripts/install-skills.sh" --source "$ROOT_DIR/skills"
     exit 0
   fi
 

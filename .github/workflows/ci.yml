@@ -24,12 +24,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Validate pack structure
         run: node ./scripts/validate-pack.mjs
@@ -52,6 +52,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
+          $officeHome = Join-Path $env:RUNNER_TEMP "office-test"
+          $env:USERPROFILE = $officeHome
+          cmd.exe /d /c "dist\CodexKit-Van-Phong\CAI-CHO-CODEX.cmd <nul"
+          if ($LASTEXITCODE -ne 0 -or (Get-ChildItem "$officeHome/.agents/skills" -Directory).Count -ne 10) { throw "Office install failed." }
           ./scripts/install-skills.ps1 -Destination .\.tmp\skills -Force
           if (-not (Test-Path .\.tmp\skills\codexkit-execution-planner\SKILL.md)) { throw "Missing installed skill." }
           $expected = (Get-ChildItem .\skills -Directory).Count
@@ -66,12 +70,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
 

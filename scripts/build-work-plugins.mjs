@@ -207,6 +207,12 @@ const skillZipRoot = path.join(outRoot, "skill-zips");
 await Promise.all([fs.mkdir(pluginsRoot, { recursive: true }), fs.mkdir(pluginZipRoot, { recursive: true }), fs.mkdir(skillZipRoot, { recursive: true })]);
 const marketplacePlugins = [];
 const pluginSummary = [];
+const catalog = [];
+const tasksVi = JSON.parse(await fs.readFile(path.join(root, "config", "tasks-vi.json"), "utf8"));
+const tasksEn = new Map(finder.split(/\r?\n/).filter(line => line.startsWith("|"))
+  .map(line => line.split("|").map(column => column.trim()))
+  .map(([, task, skill]) => [skill?.slice(1, -1), task]));
+if (Object.keys(tasksVi).length !== sourceDirs.length) fail("Check config/tasks-vi.json coverage.");
 
 for (const [heading, config] of Object.entries(groupConfig)) {
   const skillIds = grouped.get(heading);
@@ -237,6 +243,13 @@ for (const [heading, config] of Object.entries(groupConfig)) {
   for (const skillId of skillIds) {
     const skillDestination = path.join(skillsRoot, skillId);
     const files = await copySkill(skillId, skillDestination);
+    const policy = await fs.readFile(path.join(skillDestination, "agents", "openai.yaml"), "utf8");
+    if (!tasksEn.get(skillId) || !tasksVi[skillId]?.trim()) fail("Missing task translation for " + skillId);
+    catalog.push({
+      id: skillId, plugin: pluginManifest.name, group: heading,
+      en: tasksEn.get(skillId), vi: tasksVi[skillId],
+      explicit: /allow_implicit_invocation:\s*false/.test(policy)
+    });
     const zipEntries = [];
     for (const file of files) {
       const relative = path.relative(path.join(root, "skills", skillId), file).split(path.sep).join("/");
@@ -264,7 +277,7 @@ for (const [heading, config] of Object.entries(groupConfig)) {
 
   marketplacePlugins.push({
     name: pluginManifest.name,
-    source: { source: "local", path: `./dist/work/plugins/${config.slug}` },
+    source: { source: "local", path: `./plugins/${config.slug}` },
     policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
     category: "Productivity"
   });
@@ -276,9 +289,16 @@ const marketplace = {
   interface: { displayName: "CodexKit Work" },
   plugins: marketplacePlugins
 };
-const marketplacePath = path.join(root, ".agents", "plugins", "marketplace.json");
+const marketplacePath = path.join(outRoot, ".agents", "plugins", "marketplace.json");
 await fs.mkdir(path.dirname(marketplacePath), { recursive: true });
 await fs.writeFile(marketplacePath, `${JSON.stringify(marketplace, null, 2)}\n`, "utf8");
+const template = await fs.readFile(path.join(root, "scripts", "finder.html"), "utf8");
+const html = template.replace("__VERSION__", packageJson.version)
+  .replace("__CATALOG__", () => JSON.stringify(catalog).replaceAll("<", "\\u003c"));
+await fs.writeFile(path.join(outRoot, "index.html"), html);
+for (const file of ["LICENSE", "NOTICE.md"]) {
+  await fs.copyFile(path.join(root, file), path.join(outRoot, file));
+}
 const report = {
   sourceVersion: packageJson.version,
   pluginCount: pluginSummary.length,
@@ -288,4 +308,21 @@ const report = {
 };
 await fs.writeFile(path.join(outRoot, "build-report.json"), `${JSON.stringify(report, null, 2)}\n`, "utf8");
 console.log(`Built ${pluginSummary.length} plugin packages and ${sourceDirs.length} individual skill ZIPs in dist/work.`);
-console.log(`Generated repo marketplace: ${path.relative(root, marketplacePath)}`);
+console.log(`Generated local marketplace: ${path.relative(root, marketplacePath)}`);
+
+const office = path.join(root, "dist", "CodexKit-Van-Phong");
+const officeTasks = JSON.parse(await fs.readFile(path.join(root, "config", "office.json"), "utf8"));
+const daily = pluginSummary.find(plugin => plugin.name === "codexkit-daily-office");
+if (daily.skillCount !== 10 || officeTasks.some(task => !daily.skillIds.includes(task.skill))) {
+  fail("Check the office installer count and examples against the Daily Office plugin.");
+}
+const officeTemplate = await fs.readFile(path.join(root, "scripts", "office.html"), "utf8");
+await fs.rm(office, { recursive: true, force: true });
+await fs.mkdir(office, { recursive: true });
+await fs.cp(path.join(pluginsRoot, "daily-office", "skills"), path.join(office, "skills"), { recursive: true });
+await fs.writeFile(path.join(office, "BAT-DAU.html"), officeTemplate
+  .replace("__TASKS__", () => JSON.stringify(officeTasks).replaceAll("<", "\\u003c")));
+for (const file of ["LICENSE", "NOTICE.md", "scripts/CAI-CHO-CODEX.cmd"]) {
+  await fs.copyFile(path.join(root, file), path.join(office, path.basename(file)));
+}
+console.log("Built the Vietnamese office pack with four examples and ten skills.");

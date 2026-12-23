@@ -35,9 +35,9 @@ export default function SkillsPage() {
 
       <div className="mb-10 panel p-8 sm:p-10">
         <div className="eyebrow mb-5">Skills</div>
-        <h1 className="section-title">Installable knowledge for engineering, high-reasoning work, and routine office operations.</h1>
+        <h1 className="section-title">Browse 90 Codex skills.</h1>
         <p className="mt-4 text-base leading-8 text-muted-foreground">
-          Each skill is a focused operating pattern with clear scope. The point is not to mimic every possible specialty, but to sharpen the work that repeatedly matters across delivery, project management, finance, legal, people, operations, analytics, marketing, customer outcomes, and everyday office routines.
+          Search in English or Vietnamese with the <Link href="/docs/installation" className="underline">offline skill finder</Link>, or browse by category below. Each entry uses the name you can select in Codex.
         </p>
       </div>
 

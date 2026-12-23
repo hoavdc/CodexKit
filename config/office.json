@@ -1,0 +1,34 @@
+[
+  {
+    "skill": "codexkit-meeting-summary-generator",
+    "tab": "Sau cuộc họp",
+    "title": "Ai làm gì, hạn khi nào?",
+    "note": "Lan gửi báo giá trước thứ Sáu. Minh gọi lại khách vào thứ Hai. Chưa chốt ngày giao hàng.",
+    "request": "Từ ghi chú họp, lập bảng gồm Việc cần làm, Người phụ trách và Hạn hoàn thành. Ghi “chưa rõ” nếu thiếu dữ liệu. Tách riêng những việc chưa chốt.",
+    "result": "Lan · Gửi báo giá · Trước thứ Sáu\nMinh · Gọi lại khách · Thứ Hai\n\nChưa chốt · Ngày giao hàng"
+  },
+  {
+    "skill": "codexkit-email-composer",
+    "tab": "Viết email",
+    "title": "Nhắc khách mà vẫn nhẹ nhàng",
+    "note": "Nhờ chị Hạnh xác nhận số lượng trước 15 giờ thứ Năm để kịp đặt hàng. Mình là An.",
+    "request": "Viết email ngắn, lịch sự bằng tiếng Việt, có tiêu đề. Nêu rõ điều cần xác nhận và thời hạn. Chỉ soạn nháp, không gửi.",
+    "result": "Xác nhận số lượng đặt hàng\n\nChào chị Hạnh,\nChị xác nhận giúp em số lượng trước 15 giờ thứ Năm để em kịp đặt hàng nhé.\nEm cảm ơn chị!\nAn"
+  },
+  {
+    "skill": "codexkit-status-update-packager",
+    "tab": "Báo cáo tuần",
+    "title": "Báo cáo tuần gọn trong ba dòng",
+    "note": "Xong 8 trong 10 hồ sơ. Hai hồ sơ còn thiếu chữ ký. Tuần tới nhờ trưởng phòng ký để hoàn tất.",
+    "request": "Viết báo cáo tuần cho quản lý trong ba dòng gồm kết quả, vướng mắc và bước tiếp theo. Giữ nguyên số liệu, không thêm thông tin.",
+    "result": "Kết quả · Đã hoàn tất 8/10 hồ sơ.\nVướng mắc · 2 hồ sơ còn thiếu chữ ký.\nTuần tới · Xin chữ ký trưởng phòng để hoàn tất 2 hồ sơ còn lại."
+  },
+  {
+    "skill": "codexkit-daily-brief-generator",
+    "tab": "Lên lịch ngày",
+    "title": "Sáng nay làm gì trước?",
+    "note": "9 giờ họp nhóm. 11 giờ gửi kế hoạch cho sếp. Cần 30 phút soát lại kế hoạch. Chiều gọi nhà cung cấp.",
+    "request": "Sắp xếp việc trong ngày theo thời gian. Nêu việc có hạn cố định và bước cần chuẩn bị. Không tự thêm cuộc hẹn.",
+    "result": "9 giờ · Họp nhóm.\nTrước 11 giờ · Dành 30 phút rà soát, rồi gửi kế hoạch cho quản lý.\nBuổi chiều · Gọi nhà cung cấp."
+  }
+]

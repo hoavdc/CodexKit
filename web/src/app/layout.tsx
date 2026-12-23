@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "CodexKit",
     title: "CodexKit",
     description:
-      "Open-source operating kit for OpenAI Codex and ChatGPT workflows: skills, templates, workspaces, playbooks, automations, and MCP onboarding.",
+      "Mẫu tóm tắt cuộc họp, viết email và báo cáo tuần cho ChatGPT và Codex. Free office templates in Vietnamese and English.",
     images: [
       {
         url: "/images/codexkit-logo.png",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CodexKit",
     description:
-      "Open-source operating kit for OpenAI Codex and ChatGPT workflows: skills, templates, workspaces, playbooks, automations, and MCP onboarding.",
+      "Mẫu tóm tắt cuộc họp, viết email và báo cáo tuần cho ChatGPT và Codex. Free office templates in Vietnamese and English.",
     images: ["/images/codexkit-logo.png"],
   },
 };

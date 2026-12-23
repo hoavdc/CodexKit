@@ -14,14 +14,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
 
@@ -29,7 +29,9 @@ jobs:
         run: npm ci --prefix web
 
       - name: Validate release candidate
-        run: npm run check
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          npm run check
 
       - name: Package release assets
         run: |
@@ -41,8 +43,27 @@ jobs:
           cp START-HERE-WINDOWS.cmd START-HERE.sh release/codexkit-starter-pack/
           cp UPDATE-WINDOWS.cmd UPDATE.sh release/codexkit-starter-pack/
           cp CREATE-WORKSPACE-WINDOWS.cmd CREATE-WORKSPACE.sh release/codexkit-starter-pack/
-          cd release
-          zip -r "../codexkit-starter-pack-${GITHUB_REF_NAME}.zip" codexkit-starter-pack
+          cp CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md release/codexkit-starter-pack/
+          cp -R dist/work release/codexkit-work
+          (cd release && zip -qr "../codexkit-starter-pack-${GITHUB_REF_NAME}.zip" codexkit-starter-pack)
+          (cd release && zip -qr "../codexkit-work-${GITHUB_REF_NAME}.zip" codexkit-work)
+          (cd dist && zip -qr ../CodexKit-Van-Phong.zip CodexKit-Van-Phong)
+          sha256sum codexkit-*-${GITHUB_REF_NAME}.zip CodexKit-Van-Phong.zip > SHA256SUMS.txt
+
+      - name: Test extracted releases
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          unzip -q CodexKit-Van-Phong.zip -d smoke
+          test -s smoke/CodexKit-Van-Phong/BAT-DAU.html
+          test -s smoke/CodexKit-Van-Phong/CAI-CHO-CODEX.cmd
+          test "$(find smoke/CodexKit-Van-Phong/skills -name SKILL.md | wc -l)" -eq 10
+          for file in codexkit-*-${GITHUB_REF_NAME}.zip; do unzip -tq "$file"; done
+          unzip -q "codexkit-starter-pack-${GITHUB_REF_NAME}.zip" -d smoke
+          unzip -q "codexkit-work-${GITHUB_REF_NAME}.zip" -d smoke
+          (cd smoke/codexkit-starter-pack && npm run validate)
+          test -s smoke/codexkit-work/.agents/plugins/marketplace.json
+          test -s smoke/codexkit-work/index.html
+          for file in smoke/codexkit-work/{plugin,skill}-zips/*.zip; do unzip -tq "$file" > /dev/null; done
 
       - name: Publish GitHub release
         env:
@@ -51,5 +72,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             "codexkit-source-${GITHUB_REF_NAME}.zip" \
             "codexkit-starter-pack-${GITHUB_REF_NAME}.zip" \
-            --generate-notes \
+            "CodexKit-Van-Phong.zip" \
+            "codexkit-work-${GITHUB_REF_NAME}.zip" SHA256SUMS.txt \
+            --notes-file "RELEASE-${GITHUB_REF_NAME}.md" \
             --verify-tag

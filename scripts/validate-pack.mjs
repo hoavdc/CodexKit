@@ -10,7 +10,8 @@ const requiredDirectories = [
   "mcp",
   "templates",
   "workspaces",
-  "web",
+  "config",
+  "scripts",
 ];
 
 const requiredSkillFrontmatterFields = ["name", "description"];
@@ -200,6 +201,22 @@ async function main() {
     await ensureDirectory(dir);
   }
 
+  const readJson = async file => JSON.parse(await fs.readFile(path.join(root, file), "utf8"));
+  const { version } = await readJson("package.json");
+  const changelog = await fs.readFile(path.join(root, "CHANGELOG.md"), "utf8");
+  if (!changelog.includes("## [" + version + "]")) throw new Error("Missing changelog for " + version);
+  await fs.access(path.join(root, "RELEASE-v" + version + ".md"));
+  if (await fs.stat(path.join(root, "web")).catch(() => null)) {
+    const lock = await readJson("web/package-lock.json");
+    if ([(await readJson("web/package.json")).version, lock.version, lock.packages[""].version].some(v => v !== version)) {
+      throw new Error("Docs and release versions differ.");
+    }
+    const docs = await readJson("web/src/services/skills.json");
+    const skills = await listDirectories("skills");
+    if (docs.length !== skills.length || skills.some(id => !docs.some(item => item.name === id))) {
+      throw new Error("Docs skill catalog differs from skills/.");
+    }
+  }
   const { skillCount, metadataCount, warnings, categoryBreakdown } = await validateSkills();
   const playbookCount = await validateMarkdownDirectory("playbooks");
   const automationCount = await validateMarkdownDirectory("automations");
