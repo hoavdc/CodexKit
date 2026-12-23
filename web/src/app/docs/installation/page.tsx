@@ -52,7 +52,7 @@ export default function InstallationPage() {
       <section className="mb-12 panel p-8">
         <h2 className="text-2xl font-semibold tracking-tight">Find a skill offline</h2>
         <p className="mt-4 leading-7">
-          <a className="underline" href="https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/codexkit-work-v0.12.0.zip">Download CodexKit Work</a>, extract it and open <code>codexkit-work/index.html</code>.
+          <a className="underline" href="https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/codexkit-work-v0.12.1.zip">Download CodexKit Work</a>, extract it and open <code>codexkit-work/index.html</code>.
           Search in English or Vietnamese, choose a skill ZIP and extract it under <code>~/.agents/skills/</code>.
           To install a group instead, run these commands from the folder containing <code>codexkit-work</code> on a CLI with plugin support.
         </p>
@@ -78,7 +78,7 @@ cd CodexKit`}</code>
       <section className="mb-12 panel p-8">
         <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Install all 90 skills</h2>
         <ol className="mt-5 space-y-4 text-sm leading-7 text-muted-foreground">
-          <li>1. Open the <a href="https://github.com/hoavdc/CodexKit/releases" target="_blank" rel="noreferrer" className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 dark:text-zinc-50 dark:decoration-zinc-700">GitHub Releases page</a> and download <code>codexkit-starter-pack-v0.12.0.zip</code>.</li>
+          <li>1. Open the <a href="https://github.com/hoavdc/CodexKit/releases" target="_blank" rel="noreferrer" className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 dark:text-zinc-50 dark:decoration-zinc-700">GitHub Releases page</a> and download <code>codexkit-starter-pack-v0.12.1.zip</code>.</li>
           <li>2. Unzip the package anywhere on your machine.</li>
           <li>3. On Windows, double-click <code>START-HERE-WINDOWS.cmd</code>. On macOS or Linux, run <code>bash ./START-HERE.sh</code>.</li>
           <li>4. Restart Codex and type <code>/skills</code> to confirm all 90 skills appear.</li>

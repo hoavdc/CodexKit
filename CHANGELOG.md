@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-23
+
+### Fixed
+
+- Resolve relative Windows installation paths from the current PowerShell location after changing directories. Reject a destination equal to the source and test installation from a subfolder in CI.
+
 ## [0.12.0] - 2026-12-23
 
 ### Added

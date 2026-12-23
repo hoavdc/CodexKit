@@ -1,6 +1,6 @@
 # Dùng CodexKit cho công việc hằng ngày
 
-[Tải bộ Văn phòng](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/CodexKit-Van-Phong.zip) · [Nhờ trợ lý AI cài hộ](README.md#muốn-nhờ-ai-cài-hộ)
+[Tải bộ Văn phòng](https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/CodexKit-Van-Phong.zip) · [Nhờ trợ lý AI cài hộ](README.md#muốn-nhờ-ai-cài-hộ)
 
 ## Tôi chỉ muốn thử
 

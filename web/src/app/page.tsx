@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Copy, Download, Check, NotebookPen } from "lucide-react";
 
-const downloads = "https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/";
+const downloads = "https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/";
 const examples = [
   {
     vi: ["Tóm tắt họp", "Từ ghi chú họp đến bảng phân công", "Lan gửi báo giá trước thứ Sáu. Minh gọi khách vào thứ Hai. Chưa chốt ngày giao hàng.", "Lập bảng việc cần làm, người phụ trách và thời hạn. Tách riêng việc chưa chốt. Không tự điền thông tin còn thiếu.", "Lan · Gửi báo giá · Trước thứ Sáu\nMinh · Gọi khách · Thứ Hai\nChưa chốt · Ngày giao hàng"],
@@ -51,7 +51,7 @@ export default function Home() {
           <p className="mb-5 font-semibold text-info">{t("Mẫu dùng ngay cho ChatGPT và Codex", "Ready-to-use templates for ChatGPT and Codex")}</p>
           <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">{t("Ghi nhanh vài dòng. Có ngay bản nháp để sửa.", "Start with rough notes. Get a draft you can use.")}</h1>
           <p className="my-6 text-lg leading-8 text-muted-foreground">{t("Chọn việc bạn cần làm, sao chép mẫu rồi dán vào ChatGPT hoặc Codex. Thử với ví dụ có sẵn hoặc thay bằng ghi chú của bạn.", "Pick a task, copy the example and paste it into ChatGPT or Codex. Try the sample as written or replace the notes with yours.")}</p>
-          <a className="inline-flex items-center gap-2 rounded-full bg-teal-800 px-6 py-4 font-semibold text-white hover:bg-teal-900" href={downloads + (vi ? "CodexKit-Van-Phong.zip" : "codexkit-work-v0.12.0.zip")}><Download size={19}/>{t("Tải bộ Văn phòng miễn phí", "Download the free skill finder")}</a>
+          <a className="inline-flex items-center gap-2 rounded-full bg-teal-800 px-6 py-4 font-semibold text-white hover:bg-teal-900" href={downloads + (vi ? "CodexKit-Van-Phong.zip" : "codexkit-work-v0.12.1.zip")}><Download size={19}/>{t("Tải bộ Văn phòng miễn phí", "Download the free skill finder")}</a>
           <p className="mt-3 text-sm text-muted-foreground">{t("Mở được trên Windows và Mac. Dùng mẫu không cần cài đặt.", "Works on Windows and Mac. No installation needed to try the examples.")}</p>
         </div>
         <section className="panel min-w-0 p-5 sm:p-8">

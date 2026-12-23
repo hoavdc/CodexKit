@@ -11,7 +11,7 @@
 
 **Còn phải chốt** · Ngày giao hàng.
 
-## [Tải bộ Văn phòng miễn phí](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/CodexKit-Van-Phong.zip)
+## [Tải bộ Văn phòng miễn phí](https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/CodexKit-Van-Phong.zip)
 
 1. **Giải nén** tệp vừa tải. Trên Windows, nhấp chuột phải và chọn **Extract All / Giải nén tất cả**. Trên Mac, bấm đúp tệp ZIP.
 2. **Mở `BAT-DAU.html`**. Chọn một việc rồi bấm **Sao chép mẫu**.
@@ -25,10 +25,10 @@ Bấm biểu tượng **Sao chép** ở góc phải khung dưới rồi dán và
 
 ```text
 Cài giúp tôi bộ Văn phòng CodexKit từ bản chính thức này
-https://github.com/hoavdc/CodexKit/releases/tag/v0.12.0
+https://github.com/hoavdc/CodexKit/releases/tag/v0.12.1
 
 Nếu bạn không thể cài trực tiếp trên máy tôi, hãy nói rõ và gửi tôi link sau.
-https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/CodexKit-Van-Phong.zip
+https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/CodexKit-Van-Phong.zip
 Chỉ tôi cách giải nén và mở BAT-DAU.html. Không cần hướng dẫn dòng lệnh.
 
 Nếu có quyền thao tác trên máy tôi, hãy tải ZIP trên và SHA256SUMS.txt cùng bản.
@@ -55,7 +55,7 @@ Bỏ dữ liệu nhạy cảm trước khi dán. Kiểm tra tên, số tiền v�
 
 ## English quick start
 
-[Download the English and Vietnamese skill finder](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/codexkit-work-v0.12.0.zip). Extract the archive, open `codexkit-work/index.html` and search for a task. Choose a single skill or [install a group in Codex](docs/chatgpt-work.md). The separate [Vietnamese office pack](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/CodexKit-Van-Phong.zip) includes four examples for any chat app and a Windows installer for ten Codex skills.
+[Download the English and Vietnamese skill finder](https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/codexkit-work-v0.12.1.zip). Extract the archive, open `codexkit-work/index.html` and search for a task. Choose a single skill or [install a group in Codex](docs/chatgpt-work.md). The separate [Vietnamese office pack](https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/CodexKit-Van-Phong.zip) includes four examples for any chat app and a Windows installer for ten Codex skills.
 
 <details>
 <summary>Full kit, developer setup and contribution guide</summary>
@@ -87,7 +87,7 @@ Bỏ dữ liệu nhạy cảm trước khi dán. Kiểm tra tên, số tiền v�
 If you do not want to use Git commands or remember terminal steps, use the GitHub release package:
 
 1. Open the Releases page for this repository.
-2. Download `codexkit-starter-pack-v0.12.0.zip`.
+2. Download `codexkit-starter-pack-v0.12.1.zip`.
 3. Unzip it anywhere on your computer.
 4. On Windows, double-click `START-HERE-WINDOWS.cmd`.
 5. Restart Codex.
@@ -330,27 +330,27 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide.
 - Replace placeholder maintainer details where needed.
 - Add screenshots or a short demo GIF to the docs site.
 - Commit and push the release candidate branch or `main`.
-- Tag `v0.12.0` after validating the pack, Work exports, and docs build.
+- Tag `v0.12.1` after validating the pack, Work exports, and docs build.
 - Push the tag to trigger the GitHub release workflow.
 
 ## Release process
 
-1. Update `package.json`, `web/package.json`, `web/package-lock.json`, `CHANGELOG.md`, and `RELEASE-v0.12.0.md`.
+1. Update `package.json`, `web/package.json`, `web/package-lock.json`, `CHANGELOG.md`, and `RELEASE-v0.12.1.md`.
 2. Run `npm run check` (including `npm run work:test`).
 3. Merge the validated release candidate into `main`.
-4. Create the tag from the release commit: `git tag v0.12.0`
-5. Push the tag: `git push origin v0.12.0`
+4. Create the tag from the release commit: `git tag v0.12.1`
+5. Push the tag: `git push origin v0.12.1`
 6. GitHub Actions validates the release and publishes:
-   `codexkit-source-v0.12.0.zip`
-   `codexkit-starter-pack-v0.12.0.zip`
-   `codexkit-work-v0.12.0.zip`, `CodexKit-Van-Phong.zip` and `SHA256SUMS.txt`
+   `codexkit-source-v0.12.1.zip`
+   `codexkit-starter-pack-v0.12.1.zip`
+   `codexkit-work-v0.12.1.zip`, `CodexKit-Van-Phong.zip` and `SHA256SUMS.txt`
 
 ## Related files
 
 - [CONTRIBUTING.md](./CONTRIBUTING.md)
 - [SECURITY.md](./SECURITY.md)
 - [NOTICE.md](./NOTICE.md)
-- [RELEASE-v0.12.0.md](./RELEASE-v0.12.0.md)
+- [RELEASE-v0.12.1.md](./RELEASE-v0.12.1.md)
 - [templates/project-brief.md](./templates/project-brief.md)
 - [templates/release-checklist.md](./templates/release-checklist.md)
 - [workspaces/README.md](./workspaces/README.md)

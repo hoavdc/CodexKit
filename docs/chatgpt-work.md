@@ -2,7 +2,7 @@
 
 ## Choose the smallest useful install
 
-Download [the Work archive](https://github.com/hoavdc/CodexKit/releases/download/v0.12.0/codexkit-work-v0.12.0.zip), extract it completely and open `codexkit-work/index.html` in a browser. Search by task in English or Vietnamese. The page works offline. Every card links to a skill and its larger plugin group.
+Download [the Work archive](https://github.com/hoavdc/CodexKit/releases/download/v0.12.1/codexkit-work-v0.12.1.zip), extract it completely and open `codexkit-work/index.html` in a browser. Search by task in English or Vietnamese. The page works offline. Every card links to a skill and its larger plugin group.
 
 **One skill.** Extract a ZIP from `skill-zips/` into `~/.agents/skills/` for personal use or `.agents/skills/` in your project for a shared workflow. Confirm the path ends in `codexkit-…/SKILL.md`, with only one skill folder. Alternatively upload the single-skill ZIP through ChatGPT Skills where available.
 

@@ -56,7 +56,13 @@ jobs:
           $env:USERPROFILE = $officeHome
           cmd.exe /d /c "dist\CodexKit-Van-Phong\CAI-CHO-CODEX.cmd <nul"
           if ($LASTEXITCODE -ne 0 -or (Get-ChildItem "$officeHome/.agents/skills" -Directory).Count -ne 10) { throw "Office install failed." }
-          ./scripts/install-skills.ps1 -Destination .\.tmp\skills -Force
+          New-Item -ItemType Directory -Force -Path .\.tmp | Out-Null
+          Push-Location .\.tmp
+          try {
+            ..\scripts\install-skills.ps1 -Destination .\skills
+          } finally {
+            Pop-Location
+          }
           if (-not (Test-Path .\.tmp\skills\codexkit-execution-planner\SKILL.md)) { throw "Missing installed skill." }
           $expected = (Get-ChildItem .\skills -Directory).Count
           $actual = (Get-ChildItem .\.tmp\skills -Directory).Count

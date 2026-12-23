@@ -7,9 +7,9 @@ param(
 $ErrorActionPreference = "Stop"
 
 $resolvedSource = (Resolve-Path $SourceDir).Path
-New-Item -ItemType Directory -Force -Path $Destination | Out-Null
-
-$resolvedDestination = [System.IO.Path]::GetFullPath($Destination)
+# Resolve relative paths against the caller's PowerShell location, which can
+# differ from the process working directory after Set-Location.
+$resolvedDestination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 if (
     [string]::IsNullOrWhiteSpace($resolvedDestination) -or
     $resolvedDestination -match '^[A-Za-z]:\\$' -or
@@ -18,6 +18,10 @@ if (
     throw "Refusing to install into an unsafe destination: $resolvedDestination"
 }
 
+if ($resolvedSource.TrimEnd('\') -eq $resolvedDestination.TrimEnd('\')) {
+    throw "The source and destination skill folders must be different."
+}
+New-Item -ItemType Directory -Force -Path $resolvedDestination | Out-Null
 $installedCount = 0
 
 Write-Host "Installing CodexKit skills from $resolvedSource"
